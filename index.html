@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Masterclass | Leçons de Beauté</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;500&display=swap');
+
+        :root {
+            --gold: #c5a059;
+            --soft-pink: #f8ecec;
+            --text: #333;
+        }
+
+        body { font-family: 'Lora', serif; margin: 0; background: #fff; color: var(--text); }
+
+        /* HEADER */
+        header { padding: 80px 10%; text-align: center; background: var(--soft-pink); }
+        h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin: 0; }
+
+        /* GRILLE GALERIE */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .item { position: relative; height: 450px; overflow: hidden; cursor: pointer; display: block; }
+        .item img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .item:hover img { transform: scale(1.05); }
+
+        .item-info {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 30px; background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+        }
+
+        /* SYSTEME DE PAGE (MODAL) */
+        .page-detail {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: white; z-index: 2000; display: none; overflow-y: auto;
+        }
+        .page-detail:target { display: block; }
+
+        .close-btn {
+            position: fixed; top: 20px; right: 20px; font-size: 2rem;
+            text-decoration: none; color: black; background: white;
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .content-container { max-width: 800px; margin: 0 auto; padding: 80px 20px; }
+        .content-container h2 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--gold); }
+        .content-container img { width: 100%; border-radius: 10px; margin: 30px 0; }
+        .long-text { font-size: 1.15rem; line-height: 1.9; text-align: justify; }
+
+        .section-box {
+            background: #fdfaf4; padding: 30px; border-left: 4px solid var(--gold); margin: 30px 0;
+        }
+
+        footer { background: #1a1a1a; color: white; padding: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Maquillage : Le Guide Pro</h1>
+    <p>Cliquez sur chaque leçon pour explorer les secrets des maquilleurs.</p>
+</header>
+
+<div class="gallery">
+    <a href="#art1" class="item">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800" alt="Teint">
+        <div class="item-info"><h2>01. Le Teint Parfait</h2></div>
+    </a>
+    <a href="#art2" class="item">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800" alt="Rouge à lèvres">
+        <div class="item-info"><h2>02. Lèvres Iconiques</h2></div>
+    </a>
+    <a href="#art3" class="item">
+        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=800" alt="Pinceaux">
+        <div class="item-info"><h2>03. Pinceaux & Outils</h2></div>
+    </a>
+    <a href="#art4" class="item">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bf87a92165?q=80&w=800" alt="Palettes">
+        <div class="item-info"><h2>04. Palettes & Pigments</h2></div>
+    </a>
+</div>
+
+<div id="art1" class="page-detail">
+    <a href="#" class="close-btn">✕</a>
+    <div class="content-container">
+        <h2>01. Le Teint de Porcelaine</h2>
+        <p class="long-text">Pour un teint qui dure toute la journée, tout commence par la <strong>préparation</strong>. Un sérum hydratant est indispensable. Appliquez ensuite votre fond de teint en partant du nez vers l'extérieur du visage pour un effet naturel.</p>
+        <div class="section-box"><strong>Conseil :</strong> Ne poudrez que la zone T (front, nez, menton) pour garder de l'éclat sur les pommettes.</div>
+    </div>
+</div>
+
+<div id="art2" class="page-detail">
+    <a href="#" class="close-btn">✕</a>
+    <div class="content-container">
+        <h2>02. Lèvres Rouges Classiques</h2>
+        <p class="long-text">Le secret d'un rouge à lèvres net est le crayon contour. Dessinez d'abord la croix sur l'arc de Cupidon, puis les coins. Remplissez ensuite avec votre rouge préféré. Tapotez avec un mouchoir pour fixer les pigments.</p>
+    </div>
+</div>
+
+<div id="art3" class="page-detail">
+    <a href="#" class="close-btn">✕</a>
+    <div class="content-container">
+        <h2>03. L'Arsenal des Pinceaux</h2>
+        <p class="long-text">Un bon maquillage est impossible sans les bons outils. Voici les 3 indispensables :<br><br>
+        <strong>1. Le Pinceau Fond de Teint :</strong> Choisissez un pinceau plat "langue de chat" pour la couvrance, ou un "duo-fibre" pour un effet léger.<br><br>
+        <strong>2. Le Pinceau Estompeur :</strong> C'est la clé pour les yeux. Il permet de flouter les fards pour éviter les barres de couleur.<br><br>
+        <strong>3. Le Pinceau Biseauté :</strong> Parfait pour l'eyeliner ou pour redessiner les sourcils avec précision.</p>
+        <img src="https://images.unsplash.com/photo-1522338228045-9b6c21597427?q=80&w=800" alt="Pinceaux">
+        <div class="section-box"><strong>Hygiène :</strong> Lavez vos pinceaux au moins une fois par semaine pour éviter les bactéries et les boutons !</div>
+    </div>
+</div>
+
+<div id="art4" class="page-detail">
+    <a href="#" class="close-btn">✕</a>
+    <div class="content-container">
+        <h2>04. Maîtriser les Pigments</h2>
+        
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=1000&q=80" alt="Palette de maquillage colorée">
+
+        <p class="long-text">
+            Choisir sa palette dépend de la couleur de vos yeux. Une palette bien choisie permet de créer des contrastes qui font ressortir votre regard naturellement.
+            <br><br>
+            <strong>• Yeux Bleus :</strong> Les tons orangés, cuivrés et dorés sont vos meilleurs alliés car l'orange est la couleur complémentaire du bleu.
+            <br><br>
+            <strong>• Yeux Verts :</strong> Le prune, le violet et les bordeaux feront ressortir le vert de votre iris de façon spectaculaire.
+            <br><br>
+            <strong>• Yeux Marron :</strong> Vous avez la plus grande liberté ! Le bleu nuit, le vert émeraude ou même les nudes dorés fonctionnent parfaitement.
+        </p>
+        
+        <div class="section-box">
+            <h3>Secret de Pigmentation</h3>
+            <p>Pour qu'un fard "pop" vraiment, appliquez une base à paupières (ou un peu d'anti-cernes) avant de poser la couleur. Cela empêche aussi le fard de filer dans les plis au cours de la journée.</p>
+        </div>
+    </div>
+</div>
